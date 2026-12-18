@@ -1,0 +1,66 @@
+---
+import FutureLink from "./FutureLink.astro";
+import { SOON } from "../data/site";
+
+const B = import.meta.env.BASE_URL;
+const set = (name: string, ws: number[]) => ws.map((w) => `${B}img/${name}-${w}.webp ${w}w`).join(", ");
+---
+<section id="trio" class="section trio" data-rec="R-009,W-R005" aria-labelledby="trio-title">
+  <div class="container">
+    <header class="section-head">
+      <h2 id="trio-title" class="h2">TRIO: від розрізу до вулиці</h2>
+      <p class="lead muted">Креслення і результат поруч: бюро веде об'єкт як генпроєктувальник, від концепції до авторського нагляду.</p>
+    </header>
+
+    <div class="trio__grid">
+      <figure class="trio__drawing">
+        <div class="trio__frame"><div class="trio__scroll" tabindex="0" role="region" aria-label="Розріз житлового комплексу TRIO, прокрутка по горизонталі">
+          <img src={`${B}img/trio-section-1600.webp`} srcset={set("trio-section", [1000, 1600, 2400])} sizes="(min-width: 1024px) 66vw, 960px" width="2400" height="1388" alt="Розріз житлового комплексу TRIO: житло, комерція на першому поверсі, паркінг і комори під землею" loading="lazy" decoding="async" />
+        </div></div>
+        <figcaption class="trio__hint muted">Розріз TRIO. <span class="trio__swipe">Гортайте розріз праворуч.</span></figcaption>
+      </figure>
+
+      <div class="trio__side">
+        <img class="trio__render" src={`${B}img/trio-street-960.webp`} srcset={set("trio-street", [640, 960, 1440])} sizes="(min-width: 1024px) 31vw, 100vw" width="1440" height="810" alt="Житловий комплекс TRIO з боку вулиці" loading="lazy" decoding="async" />
+        <img class="trio__render" src={`${B}img/trio-retail-960.webp`} srcset={set("trio-retail", [640, 960, 1440])} sizes="(min-width: 1024px) 31vw, 100vw" width="1440" height="810" alt="Комерційні приміщення на першому поверсі TRIO" loading="lazy" decoding="async" />
+
+        <dl class="trio__facts">
+          <div><dt>Об'єкт</dt><dd>Багатофункціональний житловий комплекс, Київ</dd></div>
+          <div><dt>Площа</dt><dd class="num">54&nbsp;105&nbsp;м²</dd></div>
+          <div><dt>Квартир</dt><dd class="num">576</dd></div>
+          <div><dt>Стан</dt><dd>Будується</dd></div>
+          <div><dt>Роль бюро</dt><dd>Генпроєктувальник: концепція, проєкт, робоча документація, авторський нагляд</dd></div>
+        </dl>
+        <p><FutureLink note={SOON}>Сторінка проєкту</FutureLink></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .trio__grid { display: grid; gap: var(--s-6); grid-template-columns: minmax(0, 1fr); }
+  .trio__drawing { background: var(--color-bg); }
+  .trio__frame { position: relative; }
+  .trio__frame::after { content: ""; position: absolute; top: 0; right: 0; bottom: 0; width: 56px; pointer-events: none; background: linear-gradient(to right, transparent, var(--color-bg)); }
+  .trio__scroll { overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: thin; }
+  .trio__scroll img { width: 960px; max-width: none; mix-blend-mode: multiply; }
+  .trio__hint { margin-top: var(--s-3); font-size: var(--fs-14); }
+  .trio__side { display: grid; gap: var(--s-4); align-content: start; }
+  .trio__render { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+  .trio__facts { display: grid; margin-top: var(--s-4); border-top: 1px solid var(--color-rule); }
+  .trio__facts > div { display: grid; grid-template-columns: 7.5rem minmax(0, 1fr); gap: var(--s-4); padding-block: var(--s-3); border-bottom: 1px solid var(--color-hairline); }
+  .trio__facts dt { font-size: var(--fs-14); color: var(--color-muted); }
+  .trio__facts dd { font-size: var(--fs-17); }
+  .trio__facts dd.num { font-size: var(--fs-28); line-height: 1; }
+
+  @media (min-width: 1024px) {
+    .trio__grid { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); align-items: start; }
+    .trio__drawing { grid-column: 1 / span 8; position: sticky; top: calc(var(--header-h) + var(--s-5)); }
+    .trio__scroll { overflow: visible; }
+    .trio__scroll img { width: 100%; max-width: 100%; }
+    .trio__swipe { display: none; }
+    .trio__frame::after { display: none; }
+    .trio__side { grid-column: 9 / span 4; }
+  }
+</style>
+

@@ -1,0 +1,72 @@
+---
+import { contacts } from "../data/site";
+
+const B = import.meta.env.BASE_URL;
+const wide = [960, 1440, 2160].map((w) => `${B}img/hero-trio-${w}.webp ${w}w`).join(", ");
+const tall = [480, 780, 1170].map((w) => `${B}img/hero-trio-tall-${w}.webp ${w}w`).join(", ");
+---
+<section id="hero" class="hero" data-rec="R-001,R-022,R-023,W-R001,SE-R004,SE-R005,GA-R002,MA-R003" aria-labelledby="hero-title">
+  <div class="hero__text container">
+    <h1 id="hero-title" class="hero__title">Архітектурне бюро-генпроєктувальник у Києві</h1>
+    <div class="hero__row">
+      <p class="hero__lead">Житлові та багатофункціональні комплекси від <span class="num nowrap">905&nbsp;м²</span> до <span class="num nowrap">405&nbsp;000&nbsp;м²</span>: від містобудівної концепції до авторського нагляду.</p>
+      <div class="hero__actions">
+        <a class="btn hero__call" href={contacts.phoneHref} data-rec="R-002">Зателефонувати <span class="hero__call-num">{contacts.phone}</span></a>
+        <a class="tlink hero__mail" href={`mailto:${contacts.email}`} data-rec="R-003"><span class="hero__mail-k">Написати:</span>{contacts.email}</a>
+      </div>
+    </div>
+  </div>
+
+  <figure class="hero__media" data-rec="R-009,W-R009,SE-R009,SE-R010,GA-R003,MA-R004">
+    <picture>
+      <source media="(max-width: 767px)" type="image/webp" srcset={tall} sizes="100vw" width="1400" height="1750" />
+      <img class="hero__img" src={`${B}img/hero-trio-1440.webp`} srcset={wide} sizes="100vw" width="2560" height="1020" alt="Житловий комплекс TRIO серед міської забудови Києва" loading="eager" fetchpriority="high" decoding="async" />
+    </picture>
+    <figcaption class="hero__cap container">
+      <span><strong class="hero__cap-name">TRIO</strong>, багатофункціональний житловий комплекс:</span>
+      <span class="num">54&nbsp;105&nbsp;м²</span><span>, 576&nbsp;квартир, Київ, будується</span>
+    </figcaption>
+  </figure>
+</section>
+
+<style>
+  .hero { padding-top: calc(var(--header-h) + var(--s-6)); display: flex; flex-direction: column; }
+  .hero__title { font-size: var(--fs-h1); line-height: var(--lh-display); }
+  .hero__row { display: grid; gap: var(--s-5); margin-top: var(--s-5); }
+  .hero__lead { font-size: var(--fs-17); line-height: 1.5; max-width: 34rem; }
+  .hero__lead .num { font-size: 1.12em; }
+  .hero__actions { display: grid; gap: var(--s-1); justify-items: start; }
+  .hero__call { width: 100%; white-space: nowrap; }
+  .hero__call-num { display: none; font-variant-numeric: tabular-nums; }
+  .hero__mail { font-size: var(--fs-17); white-space: nowrap; }
+  .hero__mail-k { margin-inline-end: 0.3em; }
+  @media (max-width: 399px) { .hero__mail-k { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; } }
+
+  .hero__media { margin-top: var(--s-6); }
+  .hero__img { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 0; }
+  .hero__cap { display: block; padding-block: var(--s-3) 0; font-size: var(--fs-14); color: var(--color-muted); }
+  .hero__cap-name { font-family: var(--font-display); font-weight: 600; font-size: var(--fs-17); color: var(--color-text); }
+  .hero__cap .num { color: var(--color-text); font-size: var(--fs-17); }
+
+  @media (prefers-reduced-motion: no-preference) {
+    :global(.js) .hero__img { animation: hero-open var(--dur-hero) var(--ease-out) 120ms both; }
+    @keyframes hero-open { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0 0 0 0); } }
+  }
+
+  @media (min-width: 768px) {
+    .hero__call { width: auto; }
+    .hero__img { aspect-ratio: 2 / 1; object-position: 50% 35%; }
+  }
+
+  @media (min-width: 1024px) {
+    .hero { min-height: 100svh; padding-top: calc(var(--header-h) + var(--s-6)); }
+    .hero__row { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); align-items: end; margin-top: var(--s-6); }
+    .hero__lead { grid-column: 1 / span 5; font-size: var(--fs-21); line-height: 1.45; }
+    .hero__actions { grid-column: 7 / span 6; display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-2) var(--s-5); }
+    .hero__call-num { display: inline; }
+    .hero__media { flex: 1 1 auto; display: flex; flex-direction: column; min-height: 0; margin-top: var(--s-6); }
+    .hero__media picture { flex: 1 1 auto; min-height: 260px; position: relative; display: block; }
+    .hero__img { position: absolute; inset: 0; height: 100%; aspect-ratio: auto; object-position: 50% 38%; }
+    .hero__cap { padding-block: var(--s-3); }
+  }
+</style>

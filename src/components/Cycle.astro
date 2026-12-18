@@ -1,0 +1,73 @@
+---
+import { stages, directions, projects, fmtArea, MAX_AREA } from "../data/site";
+
+const B = import.meta.env.BASE_URL;
+const bySlug = new Map(projects.map((p) => [p.slug, p]));
+---
+<section id="cycle" class="section cycle" data-rec="R-005,W-R006" aria-labelledby="cycle-title">
+  <div class="container">
+    <header class="section-head cycle__head">
+      <h2 id="cycle-title" class="h2">Від концепції до авторського нагляду</h2>
+      <ol class="stages" aria-label="Стадії повного циклу">
+        {stages.map((s) => (
+          <li class="stage">{s.name}{s.note && <span class="muted"> ({s.note})</span>}</li>
+        ))}
+      </ol>
+    </header>
+
+    <h3 class="visually-hidden">Чотири напрями бюро</h3>
+    <ul class="dirs">
+      {directions.map((d) => {
+        const p = d.project ? bySlug.get(d.project) : undefined;
+        return (
+          <li class:list={["dir", { "dir--text": !p }]}>
+            {p?.cover && (
+              <img class="dir__img" src={`${B}img/cover-${p.cover}-168.webp`} srcset={`${B}img/cover-${p.cover}-168.webp 168w, ${B}img/cover-${p.cover}-440.webp 440w`} sizes="(min-width: 1024px) 112px, 84px" width="112" height="160" alt={`${p.name}, ${p.kind.toLowerCase()}`} loading="lazy" decoding="async" />
+            )}
+            <div class="dir__body">
+              <h4 class="dir__name">{d.name}</h4>
+              {p ? (
+                <>
+                  <p class="dir__obj"><a class="dir__link" href={`#p-${p.slug}`}>{p.name}</a><span class="muted">, {d.fact}</span></p>
+                  <p class="dir__area num">{fmtArea(p.area!)}&nbsp;м²</p>
+                  <span class="dir__track" aria-hidden="true"><span class="dir__bar" style={`--w:${((p.area! / MAX_AREA) * 100).toFixed(3)}%`}></span></span>
+                </>
+              ) : (
+                <p class="dir__obj muted">{d.fact}</p>
+              )}
+            </div>
+          </li>
+        );
+      })}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .cycle__head { max-width: none; }
+  /* The five stages as one line of text: the cycle is named once, the directions below carry the objects. */
+  .stages { display: flex; flex-wrap: wrap; gap: var(--s-2) 0; font-size: var(--fs-17); line-height: 1.4; max-width: 62rem; }
+  .stage { display: inline; }
+  .stage + .stage::before { content: "/"; padding-inline: var(--s-3); color: var(--color-rule); }
+
+  .dirs { display: grid; grid-template-columns: minmax(0, 1fr); border-top: 1px solid var(--color-rule); }
+  .dir { display: grid; grid-template-columns: 84px minmax(0, 1fr); gap: var(--s-4); padding-block: var(--s-5); border-bottom: 1px solid var(--color-hairline); }
+  .dir--text { grid-template-columns: minmax(0, 1fr); }
+  .dir__img { width: 84px; height: 120px; object-fit: cover; }
+  .dir__body { display: grid; gap: var(--s-2); align-content: start; min-width: 0; }
+  .dir__name { font-family: var(--font-display); font-weight: 300; font-size: var(--fs-28); line-height: 1.05; }
+  .dir__obj { font-size: var(--fs-14); line-height: 1.45; max-width: 38ch; }
+  .dir__link { font-family: var(--font-display); font-weight: 600; font-size: var(--fs-17); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.18em; text-decoration-color: var(--color-rule); transition: text-decoration-color var(--dur-fast) linear; }
+  .dir__link:hover { text-decoration-color: currentColor; }
+  .dir__link:active { color: var(--color-muted); }
+  .dir__area { font-size: var(--fs-28); line-height: 1; }
+  .dir__track { display: block; height: 4px; background: var(--color-hairline); }
+  .dir__bar { display: block; height: 100%; width: max(2px, var(--w)); background: var(--color-text); }
+
+  @media (min-width: 1024px) {
+    .dirs { grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: var(--gutter); border-top: 1px solid var(--color-text); }
+    .dir { grid-template-columns: minmax(0, 1fr); padding-block: var(--s-5) 0; border-bottom: 0; align-content: start; }
+    .dir__img { width: 112px; height: 160px; order: 2; }
+    .dir__body { order: 1; }
+  }
+</style>

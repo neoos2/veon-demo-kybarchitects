@@ -1,0 +1,163 @@
+---
+import FutureLink from "./FutureLink.astro";
+import { projects, unsized, MAX_AREA, fmtArea, SOON } from "../data/site";
+
+const B = import.meta.env.BASE_URL;
+const pct = (a: number) => `${((a / MAX_AREA) * 100).toFixed(3)}%`;
+const ticks = [0, 100000, 200000, 300000, 400000];
+const first = projects[0];
+---
+<section id="scale" class="scale on-field" data-dark data-rec="R-004,R-009,W-R004" aria-labelledby="scale-title">
+  <div class="container scale__grid">
+    <header class="section-head scale__head">
+      <h2 id="scale-title" class="h2 scale__title">Від 905 до <span class="nowrap">405&nbsp;000&nbsp;м²</span></h2>
+      <p class="lead muted">Двадцять об'єктів бюро за площею. Довжина кожної смуги пропорційна площі: найбільший об'єкт займає всю ширину шкали.</p>
+    </header>
+
+    <div class="scale__list">
+      <div class="axis" aria-hidden="true">
+        {ticks.map((t) => <span class="axis__tick" style={`--x:${pct(t)}`} data-v={t === 0 ? "0" : `${fmtArea(t)} м²`}></span>)}
+      </div>
+
+      <ol class="rows" data-reveal data-rows>
+        {projects.map((p, i) => (
+          <li class="row" id={`p-${p.slug}`} data-cover={p.cover ?? ""} data-name={p.name} data-area={p.area ? `${fmtArea(p.area)} м²` : ""} style={`--i:${i}`}>
+            <div class="row__thumb">
+              {p.cover && (
+                <img src={`${B}img/cover-${p.cover}-112.webp`} srcset={`${B}img/cover-${p.cover}-112.webp 112w, ${B}img/cover-${p.cover}-168.webp 168w`} sizes="56px" width="56" height="80" alt="" loading="lazy" decoding="async" />
+              )}
+            </div>
+            <h3 class="row__name"><FutureLink note={SOON} class="row__link">{p.name}</FutureLink></h3>
+            <p class="row__meta">{p.kind}, {p.place}{p.when ? `, ${p.when}` : ""}</p>
+            <p class="row__area num">{fmtArea(p.area!)}&nbsp;м²</p>
+            <span class="row__track" aria-hidden="true"><span class="row__bar" style={`--w:${pct(p.area!)}`}></span></span>
+          </li>
+        ))}
+      </ol>
+
+      <div class="unsized">
+        <h3 class="unsized__title muted">Площа не вказана</h3>
+        <ul class="rows rows--plain">
+          {unsized.map((p) => (
+            <li class="row row--unsized" id={`p-${p.slug}`} data-cover="" data-name={p.name} data-area="">
+              <div class="row__thumb"></div>
+              <p class="row__name"><FutureLink note={SOON} class="row__link">{p.name}</FutureLink></p>
+              <p class="row__meta">{p.kind}</p>
+              <p class="row__area row__place">{p.place}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <p class="scale__all"><FutureLink note={SOON}>Усі проєкти</FutureLink></p>
+    </div>
+
+    <figure class="preview" aria-hidden="true">
+      <div class="preview__frame">
+        {projects.filter((p) => p.cover).map((p) => (
+          <img class:list={["preview__img", { "is-on": p.slug === first.slug }]} data-for={p.cover} src={`${B}img/cover-${p.cover}-440.webp`} srcset={`${B}img/cover-${p.cover}-440.webp 440w, ${B}img/cover-${p.cover}-880.webp 880w`} sizes="(min-width: 1440px) 430px, 30vw" width="440" height="629" alt="" loading="lazy" decoding="async" />
+        ))}
+        <p class="preview__empty">Зображення проєкту ще не опубліковане</p>
+      </div>
+      <figcaption class="preview__cap"><span class="preview__name" data-preview-name>{first.name}</span> <span class="num preview__area" data-preview-area>{fmtArea(first.area!)}&nbsp;м²</span></figcaption>
+    </figure>
+  </div>
+</section>
+
+<style>
+  .scale { padding-block: var(--section); }
+  .scale__grid { display: grid; grid-template-columns: minmax(0, 1fr); }
+  .scale__title { font-variant-numeric: tabular-nums; }
+
+  /* axis: decorative tick labels come from data-v via ::after, so the numbers are not text of the page */
+  .axis { position: relative; height: 28px; margin-left: 72px; border-bottom: 1px solid var(--color-field-line); }
+  .axis__tick { position: absolute; bottom: 0; left: var(--x); width: 1px; height: 8px; background: var(--color-muted-ink); }
+  .axis__tick::after { content: attr(data-v); position: absolute; bottom: 12px; left: 0; transform: translateX(-50%); font-size: var(--fs-14); line-height: 1; color: var(--color-muted-ink); white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .axis__tick:first-child::after { transform: none; }
+  .axis__tick:last-child::after { transform: translateX(-100%); }
+  .axis__tick:nth-child(2), .axis__tick:nth-child(4) { display: none; }
+
+  .rows { display: grid; }
+  .row { position: relative; display: grid; grid-template-columns: 56px minmax(0, 1fr) auto; grid-template-areas: "thumb name area" "thumb meta meta" "thumb track track"; column-gap: var(--s-4); row-gap: var(--s-1); align-items: baseline; padding-block: var(--s-4); border-bottom: 1px solid var(--color-field-line); transition: color var(--dur-fast) linear; }
+  .row__thumb { grid-area: thumb; align-self: start; width: 56px; height: 80px; background: var(--color-field-line); }
+  .row__thumb img { width: 56px; height: 80px; object-fit: cover; }
+  .row__name { grid-area: name; font-family: var(--font-display); font-size: var(--fs-28); line-height: 1.05; font-weight: 300; }
+  .row__name :global(.future-link) { min-height: 0; text-decoration: none; }
+  .row__name :global(.future-link)::before { content: ""; position: absolute; inset: -8px -12px; }
+  .row__meta { grid-area: meta; font-size: var(--fs-14); color: var(--color-muted-ink); line-height: 1.4; }
+  .row__area { grid-area: area; font-size: var(--fs-21); text-align: right; white-space: nowrap; }
+  .row__place { font-family: var(--font-display); font-weight: 600; }
+  .row__track { grid-area: track; display: block; height: 6px; margin-top: var(--s-2); }
+  .row__bar { display: block; height: 100%; width: max(2px, var(--w)); background: var(--color-on-field); transform-origin: left center; transition: transform var(--dur) var(--ease-out); }
+  :global(.js) .rows:not(.is-visible) .row__bar { transform: scaleX(0); }
+
+  .unsized { margin-top: var(--s-6); }
+  .unsized__title { font-family: var(--font-body); font-size: var(--fs-14); font-weight: 400; padding-bottom: var(--s-2); border-bottom: 1px solid var(--color-field-line); }
+  .row--unsized { grid-template-areas: "thumb name area" "thumb meta meta"; }
+  .row--unsized .row__thumb { height: 2px; background: none; }
+  .scale__all { margin-top: var(--s-6); font-size: var(--fs-17); }
+
+  .preview { display: none; }
+
+  @media (prefers-reduced-motion: no-preference) and (min-width: 1024px) {
+    .row__bar { transition-delay: calc(var(--i, 0) * 10ms); }
+  }
+
+  @media (min-width: 1024px) {
+    .scale__grid { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); }
+    .scale__head { grid-column: 1 / -1; }
+    .scale__list { grid-column: 1 / span 8; }
+    .axis { margin-left: 0; }
+    .axis__tick:nth-child(2), .axis__tick:nth-child(4) { display: block; }
+    .row { grid-template-columns: minmax(0, 15rem) minmax(0, 1fr) auto; grid-template-areas: "name meta area" "track track track"; column-gap: var(--s-5); padding-block: var(--s-3) var(--s-3); }
+    .row--unsized { grid-template-areas: "name meta area"; }
+    .row__thumb { display: none; }
+    .row__name { font-size: var(--fs-28); }
+    .row__area { font-size: var(--fs-28); }
+    .row__meta { font-size: var(--fs-14); }
+    .row.is-active, .row:hover, .row:focus-within { color: var(--color-on-field); }
+    .rows:hover .row:not(:hover):not(:focus-within) { color: var(--color-muted-ink); }
+    .rows:hover .row:not(:hover) .row__bar { opacity: 0.55; }
+    .row__bar { transition: transform var(--dur) var(--ease-out), opacity var(--dur-fast) linear; }
+
+    .preview { display: block; grid-column: 9 / span 4; position: sticky; top: calc(var(--header-h) + var(--s-6)); align-self: start; margin-top: 28px; }
+    .preview__frame { position: relative; aspect-ratio: 5 / 7; background: var(--color-field-line); overflow: hidden; }
+    .preview__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity var(--dur-mid) var(--ease-out); }
+    .preview__img.is-on { opacity: 1; }
+    .preview__empty { position: absolute; inset: auto var(--s-4) var(--s-4); font-size: var(--fs-14); color: var(--color-muted-ink); opacity: 0; transition: opacity var(--dur-mid) var(--ease-out); }
+    .preview.is-empty .preview__empty { opacity: 1; }
+    .preview__cap { display: flex; justify-content: space-between; gap: var(--s-4); padding-top: var(--s-3); font-family: var(--font-display); font-size: var(--fs-21); }
+  }
+</style>
+
+<script>
+  // Index rows -> cover in the sticky preview (pointer and keyboard, desktop only).
+  const preview = document.querySelector<HTMLElement>(".preview");
+  const rows = document.querySelectorAll<HTMLElement>(".scale .row");
+  const nameEl = document.querySelector<HTMLElement>("[data-preview-name]");
+  const areaEl = document.querySelector<HTMLElement>("[data-preview-area]");
+  if (preview && nameEl && areaEl) {
+    const imgs = preview.querySelectorAll<HTMLImageElement>(".preview__img");
+    const show = (row: HTMLElement) => {
+      const cover = row.dataset.cover || "";
+      imgs.forEach((img) => img.classList.toggle("is-on", img.dataset.for === cover));
+      preview.classList.toggle("is-empty", !cover);
+      nameEl.textContent = row.dataset.name || "";
+      areaEl.textContent = row.dataset.area || "";
+      rows.forEach((r) => r.classList.toggle("is-active", r === row));
+    };
+    rows.forEach((row) => {
+      row.addEventListener("pointerenter", () => show(row));
+      row.addEventListener("focusin", () => show(row));
+    });
+    // Scrolling also changes the cover: the row crossing the upper third of the screen becomes active (desktop only).
+    const desk = window.matchMedia("(min-width: 1024px)");
+    if ("IntersectionObserver" in window) {
+      const io = new IntersectionObserver((entries) => {
+        if (!desk.matches) return;
+        for (const e of entries) if (e.isIntersecting) show(e.target as HTMLElement);
+      }, { rootMargin: "-35% 0px -64% 0px" });
+      rows.forEach((row) => io.observe(row));
+    }
+  }
+</script>

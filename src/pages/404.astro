@@ -1,0 +1,16 @@
+---
+import Base from "../layouts/Base.astro";
+
+const B = import.meta.env.BASE_URL;
+---
+<Base lang="uk" title="Сторінку не знайдено | KYB Architects" description="Сторінку не знайдено. Перейдіть на головну KYB Architects.">
+  <section class="nf container">
+    <h1 class="nf__title">Сторінку не знайдено</h1>
+    <p><a class="tlink" href={B}>На головну KYB Architects</a></p>
+  </section>
+</Base>
+
+<style>
+  .nf { min-height: 70svh; display: grid; align-content: center; gap: var(--s-5); padding-block: var(--s-8); }
+  .nf__title { font-size: var(--fs-64); }
+</style>

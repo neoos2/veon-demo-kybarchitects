@@ -1,0 +1,156 @@
+---
+import Logo from "./Logo.astro";
+import FutureLink from "./FutureLink.astro";
+import { contacts, SOON } from "../data/site";
+
+const nav = [
+  { href: "#scale", label: "Проєкти" },
+  { href: "#cycle", label: "Послуги" },
+  { href: "#awards", label: "Нагороди" },
+  { href: "#bureau", label: "Бюро" },
+  { href: "#contacts", label: "Контакти" },
+];
+---
+<header class="hdr" data-hdr data-rec="R-002,R-022,R-027,W-R002,W-R003">
+  <div class="hdr__bar container">
+    <a class="hdr__logo" href="#top" aria-label="KYB Architects, на початок"><Logo class="hdr__mark" /></a>
+
+    <nav class="hdr__nav" aria-label="Розділи сторінки">
+      <ul class="hdr__list">
+        {nav.map((n) => <li><a class="hdr__link" href={n.href}>{n.label}</a></li>)}
+      </ul>
+    </nav>
+
+    <div class="hdr__end">
+      <a class="hdr__phone" href={contacts.phoneHref} data-rec="R-002"><span class="visually-hidden">Тел.: </span>{contacts.phone}</a>
+      <ul class="hdr__langs" aria-label="Мова сайту">
+        <li><span class="hdr__lang is-current" aria-current="true" lang="uk">UA</span></li>
+        <li><FutureLink note={SOON} class="hdr__lang"><span lang="en">EN</span></FutureLink></li>
+        <li><FutureLink note={SOON} class="hdr__lang"><span lang="ru">RU</span></FutureLink></li>
+      </ul>
+      <a class="hdr__icon hdr__call" href={contacts.phoneHref} aria-label="Зателефонувати" data-rec="R-002">
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.5" d="M6.6 3.5h2.8l1.4 4.2-2 1.4a11 11 0 0 0 6.1 6.1l1.4-2 4.2 1.4v2.8a1.6 1.6 0 0 1-1.6 1.6A15.9 15.9 0 0 1 5 5.1a1.6 1.6 0 0 1 1.6-1.6Z"/></svg>
+      </a>
+      <button class="hdr__icon hdr__menu-btn" type="button" aria-expanded="false" aria-controls="menu" data-menu-open>
+        <span class="visually-hidden">Меню</span>
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path stroke="currentColor" stroke-width="1.5" d="M3 7h18M3 12h18M3 17h18"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <div class="menu on-field" id="menu" role="dialog" aria-modal="true" aria-label="Меню" hidden data-menu>
+    <div class="menu__top container">
+      <a class="hdr__logo" href="#top" aria-label="KYB Architects, на початок" data-menu-link><Logo class="hdr__mark" /></a>
+      <button class="hdr__icon" type="button" data-menu-close>
+        <span class="visually-hidden">Закрити меню</span>
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path stroke="currentColor" stroke-width="1.5" d="M5 5l14 14M19 5L5 19"/></svg>
+      </button>
+    </div>
+    <nav class="menu__body container" aria-label="Розділи сторінки, меню">
+      <ul class="menu__list">
+        {nav.map((n) => <li><a class="menu__link" href={n.href} data-menu-link>{n.label}</a></li>)}
+      </ul>
+      <div class="menu__meta">
+        <a class="tlink" href={contacts.phoneHref}><span>Тел.:&nbsp;</span>{contacts.phone}</a>
+        <a class="tlink" href={`mailto:${contacts.email}`}>{contacts.email}</a>
+        <p class="menu__langs"><span aria-current="true">UA</span><FutureLink note={SOON}><span lang="en">EN</span></FutureLink><FutureLink note={SOON}><span lang="ru">RU</span></FutureLink></p>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<style>
+  .hdr { position: fixed; inset: 0 0 auto 0; z-index: 50; height: var(--header-h); background: var(--color-bg); color: var(--color-text); border-bottom: 1px solid var(--color-hairline); transition: background-color var(--dur-mid) linear, color var(--dur-mid) linear, border-color var(--dur-mid) linear; }
+  .hdr.is-dark { background: var(--color-field); color: var(--color-on-field); border-bottom-color: var(--color-field-line); }
+  .hdr.is-dark :focus-visible { outline-color: var(--color-on-field); }
+  .hdr__bar { height: 100%; display: flex; align-items: center; gap: var(--s-5); }
+  .hdr__logo { display: inline-flex; align-items: center; min-height: var(--tap); color: inherit; margin-right: auto; }
+  .hdr__logo :global(.hdr__mark) { width: 150px; height: auto; }
+  .hdr__nav { display: none; }
+  .hdr__list { display: flex; gap: var(--s-5); }
+  .hdr__link, .hdr__phone { display: inline-flex; align-items: center; min-height: var(--tap); color: inherit; text-decoration: none; font-size: var(--fs-14); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.3em; text-decoration-color: transparent; transition: text-decoration-color var(--dur-fast) linear; }
+  .hdr__link:hover, .hdr__phone:hover { text-decoration-color: currentColor; }
+  .hdr__end { display: flex; align-items: center; gap: var(--s-2); }
+  .hdr__phone { display: none; white-space: nowrap; font-family: var(--font-display); font-weight: 600; font-size: var(--fs-17); font-variant-numeric: tabular-nums; }
+  .hdr__langs { display: none; gap: var(--s-3); font-size: var(--fs-14); }
+  .hdr__lang.is-current { display: inline-flex; align-items: center; min-height: var(--tap); }
+  .hdr__langs :global(.future-link) { text-decoration: none; color: var(--color-muted); }
+  .hdr.is-dark .hdr__langs :global(.future-link) { color: var(--color-muted-ink); }
+  .hdr__langs :global(.future-link__note) { left: auto; right: 0; }
+  .hdr__icon { display: inline-grid; place-items: center; width: var(--tap); height: var(--tap); padding: 0; border: 1px solid currentColor; background: transparent; color: inherit; cursor: pointer; transition: background-color var(--dur-fast) linear, color var(--dur-fast) linear; }
+  .hdr__icon:hover { background: var(--color-text); color: var(--color-bg); }
+  .hdr.is-dark .hdr__icon:hover, .menu .hdr__icon:hover { background: var(--color-on-field); color: var(--color-field); }
+  .hdr__menu-btn { border-color: transparent; }
+  :global(html:not(.js)) .hdr__menu-btn { display: none; }
+
+  .menu { position: fixed; inset: 0; z-index: 60; display: flex; flex-direction: column; overflow-y: auto; }
+  .menu[hidden] { display: none; }
+  .menu__top { height: var(--header-h); display: flex; align-items: center; justify-content: space-between; flex: none; }
+  .menu__body { display: flex; flex-direction: column; justify-content: space-between; gap: var(--s-6); padding-block: var(--s-6) var(--s-7); flex: 1; }
+  .menu__list { display: grid; gap: var(--s-1); }
+  .menu__link { display: block; padding-block: var(--s-1); font-family: var(--font-display); font-weight: 300; font-size: var(--fs-44); line-height: 1.1; color: inherit; text-decoration: none; }
+  .menu__link:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.15em; }
+  .menu__meta { display: grid; gap: var(--s-1); font-size: var(--fs-17); }
+  .menu__langs { display: flex; gap: var(--s-5); align-items: center; min-height: var(--tap); }
+  .menu__langs :global(.future-link) { color: var(--color-muted-ink); text-decoration: none; }
+  @media (prefers-reduced-motion: no-preference) {
+    .menu:not([hidden]) { animation: menu-in var(--dur-mid) var(--ease-out); }
+    @keyframes menu-in { from { opacity: 0; } to { opacity: 1; } }
+  }
+
+  @media (min-width: 1024px) {
+    .hdr__logo :global(.hdr__mark) { width: 168px; }
+    .hdr__nav { display: block; }
+    .hdr__logo { margin-right: 0; }
+    .hdr__nav { margin-right: auto; margin-left: var(--s-6); }
+    .hdr__end { gap: var(--s-5); }
+    .hdr__phone { display: inline-flex; }
+    .hdr__langs { display: flex; }
+    .hdr__icon { display: none; }
+  }
+</style>
+
+<script>
+  const hdr = document.querySelector<HTMLElement>("[data-hdr]");
+  const menu = document.querySelector<HTMLElement>("[data-menu]");
+  const openBtn = document.querySelector<HTMLButtonElement>("[data-menu-open]");
+  const closeBtn = document.querySelector<HTMLButtonElement>("[data-menu-close]");
+
+  // Full-screen menu (phones): focus trap, Esc, focus returns to the menu button.
+  if (menu && openBtn && closeBtn) {
+    const focusables = () => Array.from(menu.querySelectorAll<HTMLElement>("a[href], button, [tabindex='0']"));
+    const close = (restore = true) => {
+      menu.hidden = true;
+      openBtn.setAttribute("aria-expanded", "false");
+      document.documentElement.style.overflow = "";
+      if (restore) openBtn.focus();
+    };
+    openBtn.addEventListener("click", () => {
+      menu.hidden = false;
+      openBtn.setAttribute("aria-expanded", "true");
+      document.documentElement.style.overflow = "hidden";
+      closeBtn.focus();
+    });
+    closeBtn.addEventListener("click", () => close());
+    menu.querySelectorAll("[data-menu-link]").forEach((a) => a.addEventListener("click", () => close(false)));
+    menu.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") { close(); return; }
+      if (e.key !== "Tab") return;
+      const f = focusables();
+      const first = f[0], last = f[f.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    });
+    window.matchMedia("(min-width: 1024px)").addEventListener("change", (m) => { if (m.matches && !menu.hidden) close(false); });
+  }
+
+  // Header inverts over the dark fields (scale, contacts).
+  if (hdr && "IntersectionObserver" in window) {
+    const dark = new Set<Element>();
+    const io = new IntersectionObserver((entries) => {
+      for (const e of entries) e.isIntersecting ? dark.add(e.target) : dark.delete(e.target);
+      hdr.classList.toggle("is-dark", dark.size > 0);
+    }, { rootMargin: "0px 0px -92% 0px" });
+    document.querySelectorAll("[data-dark]").forEach((s) => io.observe(s));
+  }
+</script>

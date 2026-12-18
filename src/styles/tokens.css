@@ -1,0 +1,68 @@
+/* Hallmark · theme: custom · idea: "Масштаб у квадратних метрах: об'єкти бюро на одній шкалі" · vibe: "чорно-біле креслення, кольорові лише будівлі" · paper #F4F4F1 · accent none (ink #111111) · faces Fira Sans Extra Condensed / Golos Text · posture: committed monochrome · axes: light/display-condensed/neutral · hero: H1 і телефон на paper, під ними смуга аерофото TRIO на всю ширину */
+/* Hallmark · job: hire · nav: fixed bar, anchors + phone + UA/EN/RU, full-screen menu on phones · footer: drawing title block (grid of ruled cells), light · imagery: client photos and drawings, full colour · signature: area scale, 20 objects as bars proportional to m² · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E4 S5 R4 V4 · weakest: H (hierarchy in the 20-row index), areas set in Fira 600 at the row's right edge so the number leads, the name follows */
+/* Hallmark · waive 23 · ink #111111 fills the scale index and the contacts strip (~30% of the page) · posture committed monochrome from concept.md: the dark field is the ink surface, there is no chromatic accent (--color-accent equals ink) */
+/* WARN 28a answered: Bureau, Scale, Trio and Cycle images are lazy on purpose, they sit below the first screen at every width; the LCP is the hero H1 and the TRIO aerial photo (Hero.astro: loading eager, fetchpriority high). */
+
+/* Webfonts: @font-face is emitted in layouts/Base.astro with the site base path (GitHub Pages subpath); files in public/fonts. */
+
+/* Client design tokens: KYB Architects, design/concept.md (veon-concept). */
+:root {
+  /* colour roles */
+  --color-bg: #F4F4F1;          /* paper */
+  --color-text: #111111;        /* ink: text, dark field, button fill */
+  --color-accent: #111111;      /* no chromatic accent: accent = ink on paper */
+  --color-muted: #5E5E5A;       /* secondary text on paper, 5.91:1 */
+  --color-muted-ink: #A2A29C;   /* secondary text on the dark field, 7.18:1 */
+  --color-rule: #8A8A85;        /* element borders, 3.15:1 */
+  --color-hairline: #D6D6D1;    /* decorative dividers */
+  --color-field: var(--color-text);
+  --color-on-field: var(--color-bg);
+  --color-field-line: #3A3A38;  /* hairline on the dark field */
+
+  /* type */
+  --font-display: "Fira Sans Extra Condensed", "Arial Narrow", system-ui, sans-serif;
+  --font-body: "Golos Text", system-ui, sans-serif;
+  --fs-14: 0.875rem;
+  --fs-17: 1.0625rem;
+  --fs-21: 1.3125rem;
+  --fs-28: 1.75rem;
+  --fs-44: clamp(2rem, 1.4rem + 2.4vw, 2.75rem);
+  --fs-64: clamp(2.25rem, 1.2rem + 4.2vw, 4rem);
+  --fs-h1: clamp(1.875rem, 9.4vw, 6.5rem);
+  --lh-display: 1.02;
+  --lh-body: 1.55;
+
+  /* space: 4/8 scale */
+  --s-1: 4px;
+  --s-2: 8px;
+  --s-3: 12px;
+  --s-4: 16px;
+  --s-5: 24px;
+  --s-6: 40px;
+  --s-7: 64px;
+  --s-8: 96px;
+  --s-9: 144px;
+  --section: var(--s-7);
+  --gutter: 16px;
+  --pad: 20px;
+  --space: var(--pad);
+  --container: 1360px;
+  --header-h: 56px;
+  --tap: 44px;
+  --btn-h: 52px;
+
+  --radius: 0;
+  --ease-out: cubic-bezier(.2, .7, .2, 1);
+  --dur-fast: 120ms;
+  --dur-mid: 220ms;
+  --dur: 700ms;
+  --dur-hero: 600ms;
+}
+
+@media (min-width: 768px) {
+  :root { --pad: 32px; --gutter: 24px; --section: var(--s-7); }
+}
+@media (min-width: 1024px) {
+  :root { --pad: 40px; --section: 72px; --header-h: 64px; --dur-hero: 800ms; }
+}

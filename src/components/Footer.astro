@@ -1,0 +1,65 @@
+---
+import Logo from "./Logo.astro";
+import FutureLink from "./FutureLink.astro";
+import { contacts, SOON } from "../data/site";
+---
+<footer class="ftr" data-rec="R-027">
+  <div class="container">
+    <div class="stamp">
+      <div class="cell cell--brand">
+        <a href="#top" class="ftr__logo" aria-label="KYB Architects, на початок"><Logo class="ftr__mark" /></a>
+        <p class="muted ftr__small">Архітектурне бюро-генпроєктувальник</p>
+      </div>
+      <div class="cell">
+        <p class="cell__k muted">Адреса</p>
+        <p>{contacts.address}</p>
+      </div>
+      <div class="cell">
+        <p class="cell__k muted">Зв'язок</p>
+        <p><a class="tlink" href={contacts.phoneHref}>Тел.:&nbsp;{contacts.phone}</a></p>
+        <p><a class="tlink" href={`mailto:${contacts.email}`}>{contacts.email}</a></p>
+      </div>
+      <div class="cell">
+        <p class="cell__k muted">Соцмережі</p>
+        <p><a class="tlink" href={contacts.instagram} target="_blank" rel="noopener">Instagram<span class="visually-hidden"> (нова вкладка)</span></a></p>
+        <p><a class="tlink" href={contacts.facebook} target="_blank" rel="noopener">Facebook<span class="visually-hidden"> (нова вкладка)</span></a></p>
+      </div>
+      <div class="cell">
+        <p class="cell__k muted">Сторінки</p>
+        <p><FutureLink note={SOON}>Контакти</FutureLink></p>
+        <p><FutureLink note={SOON}>Кар'єра</FutureLink></p>
+      </div>
+      <div class="cell">
+        <p class="cell__k muted">Мова</p>
+        <p class="ftr__langs"><span aria-current="true">UA</span> <FutureLink note={SOON}><span lang="en">EN</span></FutureLink> <FutureLink note={SOON}><span lang="ru">RU</span></FutureLink></p>
+      </div>
+      <div class="cell cell--copy">
+        <p class="muted ftr__small">© 2026 KYB Architects</p>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .ftr { padding-block: var(--s-6) var(--s-7); }
+  .stamp { display: grid; grid-template-columns: minmax(0, 1fr); border-top: 1px solid var(--color-rule); border-left: 1px solid var(--color-rule); }
+  .cell { padding: var(--s-4); border-right: 1px solid var(--color-rule); border-bottom: 1px solid var(--color-rule); font-size: 0.9375rem; display: grid; align-content: start; gap: 0; min-width: 0; }
+  .cell p { line-height: 1.4; }
+  .cell :global(.tlink), .cell :global(.future-link) { min-height: 36px; }
+  .cell__k { font-size: var(--fs-14); margin-bottom: var(--s-2); }
+  .ftr__logo { display: inline-flex; min-height: var(--tap); align-items: center; color: inherit; }
+  .ftr__logo :global(.ftr__mark) { width: 200px; height: auto; }
+  .ftr__small { font-size: var(--fs-14); }
+  .ftr__langs { display: flex; gap: var(--s-4); align-items: center; }
+  .ftr__langs :global(.future-link) { text-decoration: none; color: var(--color-muted); }
+
+  @media (min-width: 768px) {
+    .stamp { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .cell--brand { grid-column: 1 / -1; }
+  }
+  @media (min-width: 1024px) {
+    .stamp { grid-template-columns: 2fr repeat(3, minmax(0, 1fr)); }
+    .cell--brand { grid-column: 1; grid-row: 1 / span 2; }
+
+  }
+</style>

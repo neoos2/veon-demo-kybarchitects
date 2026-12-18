@@ -1,0 +1,83 @@
+---
+import { awards } from "../data/site";
+
+const B = import.meta.env.BASE_URL;
+
+const parts = (title: string, link?: string) => {
+  if (!link) return { pre: title, link: "", post: "" };
+  const i = title.indexOf(link);
+  return { pre: title.slice(0, i), link, post: title.slice(i + link.length) };
+};
+---
+<section id="awards" class="section awards" data-rec="R-006,W-R007" aria-labelledby="awards-title">
+  <div class="container">
+    <header class="section-head">
+      <h2 id="awards-title" class="h2">12 нагород і відзнак, <span class="nowrap">2019–2022</span></h2>
+      <p class="lead muted">Назви премій і номінацій наведено мовою оригіналу.</p>
+    </header>
+
+    <div class="years">
+      {awards.map((y) => (
+        <section class="year" aria-labelledby={`y-${y.year}`}>
+          <div class="year__side">
+            <h3 class="year__n num" id={`y-${y.year}`}>{y.year}</h3>
+            {y.year === "2019" && (
+              <figure class="year__fig">
+                <img src={`${B}img/cover-dibrova-park-440.webp`} srcset={`${B}img/cover-dibrova-park-440.webp 440w, ${B}img/cover-dibrova-park-880.webp 880w`} sizes="22vw" width="440" height="629" alt="Житловий комплекс DIBROVA PARK, Київ" loading="lazy" decoding="async" />
+                <figcaption class="year__cap"><a class="award__link" href="#p-dibrova-park">DIBROVA PARK</a>, дві нагороди 2019 і 2020</figcaption>
+              </figure>
+            )}
+          </div>
+          <ul class:list={["year__list", { "year__list--one": y.items.length === 3 }]}>
+            {y.items.map((a) => {
+              const t = parts(a.title, a.link);
+              return (
+                <li class="award">
+                  <p class="award__org">{a.org}</p>
+                  <p class="award__title" lang={/[а-яіїєґ]/i.test(a.title) ? "uk" : "en"}>
+                    {t.pre}{t.link && <a class="award__link" href="#p-dibrova-park">{t.link}</a>}{t.post}
+                  </p>
+                  {t.link && <p class="award__area num">405&nbsp;000&nbsp;м²</p>}
+                </li>
+              );
+            })}
+          </ul>
+        </section>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .awards { border-top: 4px solid var(--color-text); }
+  .years { display: grid; gap: var(--s-6); }
+  .year { display: grid; gap: var(--s-3); align-content: start; }
+  .year__fig { display: none; }
+  .year__n { font-size: var(--fs-64); line-height: 0.9; padding-bottom: var(--s-3); border-bottom: 1px solid var(--color-text); }
+  .year__list { display: grid; }
+  .award { display: grid; gap: var(--s-1); padding-block: var(--s-4); border-bottom: 1px solid var(--color-hairline); }
+  .award__org { font-size: 0.9375rem; color: var(--color-muted); line-height: 1.4; }
+  .award__title { font-family: var(--font-display); font-weight: 300; font-size: var(--fs-21); line-height: 1.2; }
+  .award__link { white-space: nowrap; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.18em; text-decoration-color: var(--color-rule); transition: text-decoration-color var(--dur-fast) linear; }
+  .award__link:hover { text-decoration-color: currentColor; }
+  .award__link:active { color: var(--color-muted); }
+  .award__area { font-size: var(--fs-17); line-height: 1.2; }
+
+  /* A ledger by year: the year stays in view while its awards pass; 2020 is visibly the longest group. */
+  @media (min-width: 1024px) {
+    .years { gap: var(--s-8); }
+    .year { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); border-top: 1px solid var(--color-text); }
+    .year__side { grid-column: 1 / span 3; align-self: start; position: sticky; top: calc(var(--header-h) + var(--s-5)); display: grid; gap: var(--s-5); }
+    .year__n { padding-top: var(--s-4); border-bottom: 0; font-size: clamp(4rem, 6vw, 6rem); }
+    .year__fig { display: grid; gap: var(--s-2); max-width: 280px; }
+    .year__fig img { width: 100%; aspect-ratio: 5 / 7; object-fit: cover; }
+    .year__cap { font-size: var(--fs-14); color: var(--color-muted); }
+    .year__list { grid-column: 4 / -1; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--gutter); align-items: start; }
+    .award { padding-block: var(--s-6); padding-right: var(--s-5); gap: var(--s-2); }
+    .award__title { font-size: var(--fs-21); line-height: 1.2; }
+    .year__list .award { border-bottom: 0; border-top: 1px solid var(--color-hairline); }
+    .year__list .award:nth-child(-n + 2) { border-top: 0; }
+    .year__list--one { grid-template-columns: minmax(0, 1fr); max-width: 40rem; }
+    .year__list--one .award:nth-child(2) { border-top: 1px solid var(--color-hairline); }
+  }
+</style>

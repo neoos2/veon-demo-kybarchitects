@@ -1,0 +1,49 @@
+---
+import { contacts } from "../data/site";
+---
+<section id="contacts" class="contacts on-field" data-dark data-rec="R-007,S-R006" aria-labelledby="contacts-title">
+  <div class="container contacts__grid">
+    <div class="contacts__head">
+      <h2 id="contacts-title" class="h2">Трьохсвятительська, 5/1а, Київ</h2>
+      <p class="muted contacts__addr">{contacts.address}</p>
+      <a class="tlink" href={contacts.mapHref} target="_blank" rel="noopener">Відкрити на мапі<span class="visually-hidden"> (нова вкладка)</span></a>
+    </div>
+
+    <ul class="contacts__main">
+      <li>
+        <span class="contacts__label muted">Тел.:</span>
+        <a class="contacts__big" href={contacts.phoneHref} data-rec="R-002">{contacts.phone}</a>
+      </li>
+      <li>
+        <span class="contacts__label muted">E-mail:</span>
+        <a class="contacts__big" href={`mailto:${contacts.email}`} data-rec="R-003">{contacts.email}</a>
+      </li>
+    </ul>
+
+    <ul class="contacts__social" aria-label="Соцмережі">
+      <li><a class="tlink" href={contacts.instagram} target="_blank" rel="noopener">Instagram<span class="visually-hidden"> (нова вкладка)</span></a></li>
+      <li><a class="tlink" href={contacts.facebook} target="_blank" rel="noopener">Facebook<span class="visually-hidden"> (нова вкладка)</span></a></li>
+    </ul>
+  </div>
+</section>
+
+<style>
+  .contacts { padding-block: var(--section); }
+  .contacts__grid { display: grid; gap: var(--s-7); grid-template-columns: minmax(0, 1fr); }
+  .contacts__head { display: grid; gap: var(--s-3); justify-items: start; }
+  .contacts__addr { font-size: var(--fs-17); }
+  .contacts__main { display: grid; gap: var(--s-5); }
+  .contacts__main li { display: grid; gap: var(--s-1); }
+  .contacts__label { font-size: var(--fs-14); }
+  .contacts__big { font-family: var(--font-display); font-weight: 300; font-size: clamp(1.5rem, 7.2vw, 4rem); white-space: nowrap; line-height: 1.05; color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.12em; text-decoration-color: var(--color-muted-ink); transition: text-decoration-color var(--dur-fast) linear, color var(--dur-fast) linear; }
+  .contacts__big:hover { text-decoration-color: currentColor; }
+  .contacts__big:active { color: var(--color-muted-ink); }
+  .contacts__social { display: flex; gap: var(--s-6); }
+
+  @media (min-width: 1024px) {
+    .contacts__grid { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); row-gap: var(--s-7); }
+    .contacts__head { grid-column: 1 / -1; }
+    .contacts__main { grid-column: 1 / span 9; }
+    .contacts__social { grid-column: 10 / span 3; align-self: end; justify-content: flex-start; }
+  }
+</style>

@@ -1,0 +1,42 @@
+---
+import Base from "../layouts/Base.astro";
+import Header from "../components/Header.astro";
+import Hero from "../components/Hero.astro";
+import Scale from "../components/Scale.astro";
+import Trio from "../components/Trio.astro";
+import Cycle from "../components/Cycle.astro";
+import Awards from "../components/Awards.astro";
+import Bureau from "../components/Bureau.astro";
+import Contacts from "../components/Contacts.astro";
+import Footer from "../components/Footer.astro";
+import { contacts } from "../data/site";
+
+const B = import.meta.env.BASE_URL;
+
+const title = "Архітектурне бюро в Києві, генпроєктування житлових комплексів | KYB Architects";
+const description = "Генпроєктувальник житлових і багатофункціональних комплексів у Києві: концепція, проєкт і робоча документація, авторський нагляд. 12 нагород 2019–2022.";
+const ld = {
+  "@context": "https://schema.org",
+  "@type": ["Organization", "ProfessionalService"],
+  name: "KYB Architects",
+  telephone: "+380443844000",
+  email: contacts.email,
+  logo: `${B}img/logo.svg`,
+  address: { "@type": "PostalAddress", streetAddress: "вул. Трьохсвятительська, 5/1а", addressLocality: "Київ", postalCode: "01001", addressCountry: "UA" },
+  sameAs: [contacts.instagram, contacts.facebook],
+};
+---
+<Base lang="uk" title={title} description={description}>
+  <Fragment slot="head">
+    <script type="application/ld+json" data-rec="R-020,SE-R015,S-R007" set:html={JSON.stringify(ld)} />
+  </Fragment>
+  <Header slot="header" />
+  <Hero />
+  <Scale />
+  <Trio />
+  <Cycle />
+  <Awards />
+  <Bureau />
+  <Contacts />
+  <Footer slot="footer" />
+</Base>

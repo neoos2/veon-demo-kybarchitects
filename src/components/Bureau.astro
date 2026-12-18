@@ -1,0 +1,51 @@
+---
+import FutureLink from "./FutureLink.astro";
+import { contacts, SOON } from "../data/site";
+
+const B = import.meta.env.BASE_URL;
+const srcset = [768, 1152, 1536].map((w) => `${B}img/founders-${w}.webp ${w}w`).join(", ");
+---
+<section id="bureau" class="section bureau" data-rec="R-008,W-R008" aria-labelledby="bureau-title">
+  <div class="container bureau__grid">
+    <figure class="bureau__photo">
+      <img src={`${B}img/founders-1152.webp`} srcset={srcset} sizes="(min-width: 1024px) 64vw, 100vw" width="1536" height="1024" alt="Засновники KYB Architects в офісі бюро" loading="lazy" decoding="async" />
+      <figcaption class="bureau__cap muted">Куцало Олексій і Білоцький Олександр, засновники</figcaption>
+    </figure>
+
+    <div class="bureau__text">
+      <h2 id="bureau-title" class="h2 bureau__motto">Загальне бачення&nbsp;— одне бажання</h2>
+      <p class="bureau__p">KYB Architects надає повний цикл послуг, від ідеї до реалізації, і працює як генпроєктувальник.</p>
+      <p class="bureau__p">Підхід бюро індивідуальний: для кожного замовника шукаємо комерційно життєздатне рішення.</p>
+      <p class="bureau__more"><FutureLink note={SOON}>Про компанію</FutureLink></p>
+    </div>
+
+    <div class="jobs">
+      <p class="jobs__text">Шукаємо архітекторів, конструктора, візуалізатора і головного архітектора проєкту.</p>
+      <p class="jobs__links">
+        <a class="tlink" href={`mailto:${contacts.hrEmail}`}>Резюме: {contacts.hrEmail}</a>
+        <FutureLink note={SOON}>Кар'єра</FutureLink>
+      </p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .bureau__grid { display: grid; gap: var(--s-6); grid-template-columns: minmax(0, 1fr); }
+  .bureau__photo img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
+  .bureau__cap { margin-top: var(--s-3); font-size: var(--fs-14); }
+  .bureau__text { display: grid; gap: var(--s-4); align-content: start; }
+  .bureau__motto { margin-bottom: var(--s-2); }
+  .bureau__p { max-width: 38ch; }
+  .jobs { display: grid; gap: var(--s-3); padding-top: var(--s-5); border-top: 1px solid var(--color-rule); }
+  .jobs__text { font-family: var(--font-display); font-weight: 300; font-size: var(--fs-28); line-height: 1.1; max-width: 32ch; }
+  .jobs__links { display: flex; flex-wrap: wrap; gap: 0 var(--s-6); align-items: center; }
+
+  @media (min-width: 1024px) {
+    .bureau__grid { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); row-gap: var(--s-7); }
+    .bureau__photo { grid-column: 1 / span 8; }
+    .bureau__text { grid-column: 9 / span 4; align-self: end; padding-bottom: var(--s-6); }
+    .jobs { grid-column: 1 / -1; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); align-items: center; }
+    .jobs__text { grid-column: 1 / span 7; }
+    .jobs__links { grid-column: 9 / span 4; }
+  }
+</style>
